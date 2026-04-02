@@ -2,7 +2,7 @@ import requests
 from datetime import datetime, timedelta
 
 BOT_TOKEN = "8714388886:AAGOSqNwJd0OyvNNIyuFaAOBbPWNcmpnuxc"
-CHAT_ID   = "8783395762"
+CHAT_IDS  = ["8783395762", "7169251813"]
 
 CURRENCIES = {
     "USD": "🇺🇸",
@@ -12,10 +12,11 @@ CURRENCIES = {
 }
 
 def send_telegram(message):
-    requests.post(
-        f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-        data={"chat_id": CHAT_ID, "text": message}
-    )
+    for chat_id in CHAT_IDS:
+        requests.post(
+            f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+            data={"chat_id": chat_id, "text": message}
+        )
 
 def get_rates(start, end):
     url = f"https://api.frankfurter.app/{start}..{end}?from=EUR&to=USD,JPY,GBP,KRW"
